@@ -1,10 +1,38 @@
-# cmake-kconfig
+# kcmake
 
-Minimal cmake project with Kconfig integration adapted from Zephyr.
+![GitHub License](https://img.shields.io/github/license/wissem01chiha/kcmake)
 
-All Zephyr-related stuff was removed and adopted to be used in standalone projects.
 
-# Example
+kcmake is a modern cross platform [Kconfig](https://www.kernel.org/doc/html/latest/kbuild/kconfig-language.html) integration for [CMake](https://cmake.org/) intilly started as a fork of [James Walmsley](https://github.com/jameswalmsley) work [cmake-kconfig](https://github.com/jameswalmsley/cmake-kconfig), which was adapted from [Zephyr](https://zephyrproject.org/) project tooling, all Zephyr-related stuff was removed and adopted to be used in standalone projects.
+
+kcmake unlike cmake-kconfig is intended to work on unix and windows with minimla depencies, with focus on ease of integration in desktop of embedded project.
+
+kcmake is suitbale in projects where multiple config options are there and mangament depencies between them can get hard, and orginze per-module/componat configuration 
+
+## About Kconfig
+
+Kconfig is Brilliant! It manages a unified configuration separately from the main source code that can be used with the build system and source code.
+
+It is the best-in-class configuration management tool that exists for embedded C code, period.
+
+It allows dependencies to be defined between different config options. And the best thing is, some really smart people have worked all this out before, so we get a really powerful system for little effort/cost.
+
+## Installation
+
+### Manual installation
+
+kcmake depend on python3 for running, so valid python3 installtion will be required to be installed on ypr system and [kconfiglib](https://pypi.org/project/kconfiglib/) libraray, 
+
+```shell
+git clone https://github.com/wissem01chiha/kcmake
+cd kcmake
+bootstrap-kcmake.bat
+```
+
+## Getting started
+
+
+## Usage
 
 Default build using a provided configurations called `test`.
 
@@ -57,7 +85,8 @@ Auto-generated `autoconf.h` resides in `${AUTOCONF_DIR}`, add it to your target'
 target_include_directories(your_target PUBLIC ${AUTOCONF_DIR})
 ```
 
-## Cmake
+## CMake 
+
 ```CMake
 if(CONFIG_TEST_OPTION)
     message("Config test_option is enabled")
@@ -65,6 +94,7 @@ endif()
 ```
 
 ## Make
+
 ```Makefile
 -include build/.config
 
@@ -73,7 +103,7 @@ objs += src/test_option.o
 endif
 ```
 
-## C/C++ ...
+## C/C++ 
 
 ```cpp
 #include <autoconf.h>
@@ -82,15 +112,3 @@ endif
 // Code built for option.
 #endif
 ```
-# Kconfig
-
-Kconfig is Brilliant! It manages a unified configuration separately from
-the main source code that can be used with the build system and source code.
-
-It is the best-in-class configuration management tool that exists for embedded
-C code, period.
-
-It allows dependencies to be defined between different config options.
-And the best thing is, some really smart people have worked all this out before,
-so we get a really powerful system for little effort/cost.
-
