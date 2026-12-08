@@ -5,14 +5,15 @@
 
 cmake_minimum_required(VERSION 3.13 FATAL_ERROR)
 
-project(kconfig-test
-    VERSION     1.0.0
-    DESCRIPTION "kconfig test project"
-    LANGUAGES   C CXX
+project(
+  kconfig-test
+  VERSION 1.0.0
+  DESCRIPTION "kconfig test project"
+  LANGUAGES C CXX
 )
 
-set (PROJECT_ROOT                ${CMAKE_SOURCE_DIR})
-list(APPEND CMAKE_MODULE_PATH   ${PROJECT_ROOT}/cmake)
+set(PROJECT_ROOT ${CMAKE_SOURCE_DIR})
+list(APPEND CMAKE_MODULE_PATH ${PROJECT_ROOT}/cmake)
 
 # some vars required by kconfig.cmake, need to find a way to remove depency or
 # make it more better ???
@@ -23,15 +24,15 @@ include(kconfig)
 include(CTest)
 
 if(CONFIG_TEST_OPTION)
-    message("Config test_option enabled")
+  message("Config test_option enabled")
 endif()
 
 if(CONFIG_TEST_1)
-    add_executable(test1 test/test1.cpp)
-    target_include_directories(test1 PUBLIC ${AUTOCONF_DIR})
+  add_executable(test1 test/test1.cpp)
+  target_include_directories(test1 PUBLIC ${AUTOCONF_DIR})
 endif()
 
 if(CONFIG_TEST_2)
-    add_executable(test2 test/test2.cpp)
-    target_include_directories(test2 PUBLIC ${AUTOCONF_DIR})
+  add_executable(test2 test/test2.cpp)
+  target_include_directories(test2 PUBLIC ${AUTOCONF_DIR})
 endif()

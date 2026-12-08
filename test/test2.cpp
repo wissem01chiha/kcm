@@ -3,12 +3,11 @@
 // SPDX-FileCopyrightText: 2020-2026 James Walmsley and Dmitrii Lebed
 // SPDX-FileCopyrightText: 2026 wissem chiha
 
-#include <cstdio>
 #include <autoconf.h>
+#include <cstdio>
 
-int main()
-{
-    printf("Test2 %s\n", CONFIG_STR_ID);
+int main() {
+  printf("Test2 %s\n", CONFIG_STR_ID);
 
-    return 0;
+  return 0;
 }
