@@ -10,6 +10,7 @@
 - Added clang-format and cmake-format configuration files.
 - Added tools and documentation files, including `AUTHORS.txt` and `MAINTAINERS.md`.
 - Updated the vendored Kconfiglib scripts from the upstream project: [Zephyr Kconfiglib](https://github.com/zephyrproject-rtos/Kconfiglib).
+- Removed fiel2hex.py script
 
 #### CHANGES (2026-12-01)
 

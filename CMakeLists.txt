@@ -6,7 +6,7 @@
 cmake_minimum_required(VERSION 3.13 FATAL_ERROR)
 
 project(
-  kconfig-test
+  kcm-test
   VERSION 1.0.0
   DESCRIPTION "kconfig test project"
   LANGUAGES C CXX
