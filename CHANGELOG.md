@@ -1,5 +1,11 @@
 # Changelog
 
+#### CHANGES (2026-12-09)
+
+- Rename project to KCM
+- Update project documentation
+
+
 #### CHANGES (2026-12-08)
 
 - Removed Zephyr-specific CMake extensions.

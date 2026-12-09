@@ -14,17 +14,17 @@ import kconfiglib
 
 def main():
     # Set up random seed
-    seed = os.environ.get("KCONFIG_SEED")
+    seed = os.environ.get("KCM_KCONFIG_SEED")
     if seed:
         try:
             seed = int(seed)
         except ValueError:
-            sys.exit(f"Invalid KCONFIG_SEED: {seed}")
+            sys.exit(f"Invalid KCM_KCONFIG_SEED: {seed}")
     else:
         seed = int(time.time())
 
     random.seed(seed)
-    print(f"KCONFIG_SEED={seed}")
+    print(f"KCM_KCONFIG_SEED={seed}")
 
     kconfig_file = sys.argv[1] if len(sys.argv) > 1 else "Kconfig"
 

@@ -4,9 +4,9 @@
 ![GitHub License](https://img.shields.io/github/license/wissem01chiha/kcm)
 [![pre-commit.ci status](https://results.pre-commit.ci/badge/github/wissem01chiha/kcm/master.svg)](https://results.pre-commit.ci/latest/github/wissem01chiha/kcm/master)
 
-kcm is a modern cross-platform [kconfig](https://www.kernel.org/doc/html/latest/kbuild/kconfig-language.html) integration for [cmake](https://cmake.org/). It was initially started as a fork of [James Walmsley's](https://github.com/jameswalmsley) [cmake-kconfig](https://github.com/jameswalmsley/cmake-kconfig), which was adapted from [zephyr](https://zephyrproject.org/) project tooling. All Zephyr-specific code was removed so that kcm can be used in standalone projects.
+kcm is a modern, cross-platform [Kconfig](https://www.kernel.org/doc/html/latest/kbuild/kconfig-language.html) integration for [CMake](https://cmake.org/). It started as a fork of [James Walmsley's](https://github.com/jameswalmsley) [cmake-kconfig](https://github.com/jameswalmsley/cmake-kconfig), which was adapted from [Zephyr](https://zephyrproject.org/) project tooling. All Zephyr-specific code was removed so that kcm can be used in standalone projects.
 
-unlike cmake-kconfig, kcm is intended to work on Unix and Windows with minimal dependencies, with a focus on ease of integration in desktop and embedded projects.
+Unlike cmake-kconfig, kcm is intended to work on Unix and Windows with minimal dependencies, with a focus on ease of integration in desktop and embedded projects.
 
 kcm is suitable for projects with multiple configuration options whose dependencies can become difficult to manage and when configuration needs to be organized per module or component.
 
@@ -20,7 +20,7 @@ It allows dependencies to be defined between different configuration options. Th
 
 ### Manual installation
 
-kcm requires Python3 and relaies havilly on the [kconfiglib](https://pypi.org/project/kconfiglib/) library, by default kcm vendor all requiremeed componats from kconfiglib in [scripts](./scripts/) directory, 
+kcm requires Python 3 and relies on the [Kconfiglib](https://pypi.org/project/kconfiglib/) library. By default, kcm vendors the required Kconfiglib components in the [scripts](./scripts/) directory.
 
 ```shell
 git clone https://github.com/wissem01chiha/kcm
@@ -30,8 +30,9 @@ bootstrap-kcm.ps1
 
 ## Getting started
 
-
 ## Usage
+
+After the kcm scripts have been added to your project:
 
 The default build uses a provided configuration named `test`.
 
@@ -42,7 +43,8 @@ cmake --build build
 ```
 
 The command above uses the configuration provided by:
-```
+
+```text
 configs/test_defconfig
 ```
 
@@ -53,22 +55,18 @@ ninja -C build menuconfig
 ```
 
 This opens an interactive menu for turning options on or off. It saves
-the configuration to a .config file in the build directory.
+the configuration to a `.config` file in the build directory.
 
-The test_defconfig file can be updated by copying build/.config to
-configs/test_defconfig and committing the change.
+The `test_defconfig` file can be updated by copying `build/.config` to
+`configs/test_defconfig` and committing the change.
 
-Generating a random configuration:
-
-```bash
-ninja -C build randconfig
-```
+### Generate a random configuration
 
 The `randconfig` target can be used to generate a random configuration. This is useful for testing.
-The `KCONFIG_SEED` environment variable can be used to seed the random number generator.
+The `KCM_KCONFIG_SEED` environment variable can be used to seed the random number generator.
 
 ```bash
-KCONFIG_SEED=1234 ninja -C build randconfig
+KCM_KCONFIG_SEED=1234 ninja -C build randconfig
 ```
 
 Before any targets are built, an autoconf.h header file is generated in `${AUTOCONF_DIR}`:
@@ -80,29 +78,10 @@ build/kconfig/include/generate/autoconf.h
 This gives every target access to the same configuration.
 
 The generated `autoconf.h` file resides in `${AUTOCONF_DIR}`. Add this directory to your target's include search path:
-```CMake
+
+```cmake
 target_include_directories(your_target PUBLIC ${AUTOCONF_DIR})
 ```
-
-## CMake
-
-```CMake
-if(CONFIG_TEST_OPTION)
-    message("Config test_option is enabled")
-endif()
-```
-
-## Make
-
-```Makefile
--include build/.config
-
-ifeq ($(CONFIG_TEST_OPTION),y)
-objs += src/test_option.o
-endif
-```
-
-## C/C++
 
 ```cpp
 #include <autoconf.h>
@@ -112,28 +91,60 @@ endif
 #endif
 ```
 
+> **Note:** A custom menuconfig save location does not change the build configuration automatically. It creates a configuration fragment at the selected location. You can use that fragment in a later CMake configuration with:
+
+```cmake
+set(CONF_FILE "/path/to/your/config.conf")
+include(kconfig)
+```
+
 ## Updating KCM
 
-To update KCM to the newest version, update the script in the project's root directory,
+To update KCM to the newest version, update the scripts in the project's root directory.
 
 ## Options
 
-### KCONFIG_ROOT
+### KCM_PATH
+
+### KCM_SOURCE_CACHE
+
+The local directory used to cache downloaded KCM files.
+
+### KCM_KCONFIG_ROOT
+
+Path to the top-level Kconfig file that Kconfiglib starts parsing. By default, kcm expects `Kconfig` in `${CMAKE_CURRENT_SOURCE_DIR}` and uses `${CMAKE_CURRENT_SOURCE_DIR}/Kconfig`. Set `KCM_KCONFIG_ROOT` before including the kconfig CMake module to use another location.
 
 ### KCM_USE_LOCAL_PACKAGES
 
-KCM can be configured to use local python installed packages instead of using vendored componnats
-packages with KCM installation 
+Set `KCM_USE_LOCAL_PACKAGES` to `ON` before including the kconfig CMake module to use locally installed Python packages instead of the packages vendored with kcm.
 
-### KCONFIG_SCRIPTS_DIR
+### KCM_PYTHON3_EXECUTABLE
 
-## AUTOCONF_H
+Optional path to the Python interpreter that the kconfig module will use. If it is not set, kcm searches for Python on the system `PATH`; configuration fails if no suitable interpreter is found.
 
-directory path for autoconf.h generated file, by default kcm will generate the file into
-konfig/include/generated/autoconf.h inide the project binary diretcory 
+### KCM_PYTHON_MINIMUM_REQUIRED
 
-## KCONFIG_SEED
+Sets the minimum Python version required by the project and configuration scripts. The default is Python 3.8. Other Python versions have not been tested; change this value only if you have verified compatibility with the kcm scripts.
+
+### KCM_KCONFIG_SCRIPTS_DIR
+
+Directory containing the Python scripts that the kconfig CMake module executes.
+
+### KCM_BUILD_CONFIG_DIR
+
+Tells KCM where to find configuration preset files.
+
+### KCM_AUTOCONF_H
+
+Specifies the output path for the generated `autoconf.h` file. By default, kcm generates it at `${PROJECT_BINARY_DIR}/kconfig/include/generated/autoconf.h`.
+
+### KCM_KCONFIG_SEED
+
+Sets the random seed used by the `randconfig` target.
+
+Internal variable used to seed the random number generator in randconfig, see
+[generate-a-random-configuration](#generate-a-random-configuration) for more informations
 
 ## License
  
-Distributed under the [Apache License](https://en.wikipedia.org/wiki/Apache_License) see [LICENSE](./LICENSE) file for more information
+KCM is distributed under the [Apache License](https://en.wikipedia.org/wiki/Apache_License) see [LICENSE](./LICENSE) file for more information.
