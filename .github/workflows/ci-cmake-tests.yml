@@ -50,10 +50,16 @@ jobs:
         run: cmake --build build -j4
 
       - name: Run
+        working-directory: ${{ github.workspace }}/build
+        shell: bash
         env:
-          TEST_TARGET: ${{ matrix.config.target }}
+          CONFIG_NAME: ${{ matrix.config.name }}
         run: |
-          ./build/"$TEST_TARGET"
+          if [[ "$CONFIG_NAME" == "test" ]]; then
+            ./test_defconfig
+          else
+            ./test_default
+          fi
 
       - name: Randconfig
         working-directory: ${{github.workspace}}
