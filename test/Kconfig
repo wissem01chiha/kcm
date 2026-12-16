@@ -1,9 +1,14 @@
-mainmenu "Project Configuration"
+mainmenu "Project Configuration Test"
+
+config LOGGING
+    bool "Logging"
+    default y
 
 config TEST_OPTION
     bool "Test Option"
     help
         Test option description
+    default y
 
 config TEST_1
     bool "Test1 Option"
@@ -17,6 +22,6 @@ config TEST_2
 
 config STR_ID
     string "Test ID STR"
-    default "MyIDStr"
+    default "MyStringOption"
     help
         Test ID String

@@ -1441,7 +1441,7 @@ class Kconfig(object):
 
         if self._write_if_changed(filename, self._autoconf_contents(header)):
             return "Kconfig header saved to '{}'".format(filename)
-        return "No change to Kconfig header in '{}'".format(filename)
+        return "-- No change to Kconfig header in '{}'".format(filename)
 
     def _autoconf_contents(self, header):
         # write_autoconf() helper. Returns the contents to write as a string,
@@ -1556,7 +1556,7 @@ class Kconfig(object):
 
         contents = self._config_contents(header)
         if self._contents_eq(filename, contents):
-            return "No change to configuration in '{}'".format(filename)
+            return "-- No change to configuration in '{}'".format(filename)
 
         if save_old:
             _save_old(filename)

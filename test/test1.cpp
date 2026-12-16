@@ -6,7 +6,12 @@
 #include <autoconf.h>
 #include <cstdio>
 
+#ifndef CONFIG_LOGGING
+#error "CONFIG_LOGGING not defined"
+#endif
+
 int main() {
+
   printf("Test1 %s\n", CONFIG_STR_ID);
 
   return 0;

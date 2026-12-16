@@ -33,7 +33,7 @@ def main():
     if args.kconfig_base:
         os.environ['KCONFIG_BASE'] = args.kconfig_base
 
-    print("Parsing " + args.kconfig_file)
+    print("-- Parsing " + args.kconfig_file)
     kconf = Kconfig(args.kconfig_file, warn_to_stderr=False,
                     suppress_traceback=True)
 
@@ -57,11 +57,16 @@ def main():
         # a warning shall be issued.
         kconf.warn_assign_redun = False
 
-    # Load files
-    print(kconf.load_config(args.configs_in[0]))
-    for config in args.configs_in[1:]:
-        # replace=False creates a merged configuration
-        print(kconf.load_config(config, replace=False))
+    # Load configuration fragments if provided.
+    # Otherwise, use the defaults defined in Kconfig.
+    if args.configs_in:
+        print(kconf.load_config(args.configs_in[0]))
+
+        for config in args.configs_in[1:]:
+            # replace=False creates a merged configuration
+            print(kconf.load_config(config, replace=False))
+    else:
+        print("-- No configuration fragments provided, Using Kconfig defaults.")
 
     if args.handwritten_input_configs:
         # Check that there are no assignments to promptless symbols, which
@@ -305,9 +310,9 @@ def parse_args():
     parser.add_argument("kconfig_list_out",
                         help="Output file for list of parsed Kconfig files")
     parser.add_argument("configs_in",
-                        nargs="+",
-                        help="Input configuration fragments. Will be merged "
-                             "together.")
+                        nargs="*",
+                        help="Optional configuration fragments. "
+                            "If none are provided, Kconfig defaults are used.")
 
     return parser.parse_args()
 
