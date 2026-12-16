@@ -50,9 +50,10 @@ jobs:
         run: cmake --build build -j4
 
       - name: Run
-        working-directory: ${{github.workspace}}/build
-        shell: bash
-        run: ./test1
+        env:
+          TEST_TARGET: ${{ matrix.config.target }}
+        run: |
+          ./build/"$TEST_TARGET"
 
       - name: Randconfig
         working-directory: ${{github.workspace}}
