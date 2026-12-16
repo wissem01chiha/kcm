@@ -55,7 +55,7 @@ jobs:
         env:
           CONFIG_NAME: ${{ matrix.config.name }}
         run: |
-          if [[ "$CONFIG_NAME" == "test" ]]; then
+          if [[ "$CONFIG_NAME" == "defconfig" ]]; then
             ./test_defconfig
           else
             ./test_default
