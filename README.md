@@ -76,11 +76,7 @@ build/kconfig/include/generate/autoconf.h
 
 This gives every target access to the same configuration.
 
-The generated `autoconf.h` file resides in `${AUTOCONF_DIR}`. Add this directory to your target's include search path:
-
-```cmake
-target_include_directories(your_target PUBLIC ${AUTOCONF_DIR})
-```
+The generated `autoconf.h` file resides in `${AUTOCONF_DIR}, and no need to explicity adding it this directory to your target's include search path, it will be added by default to all targets include path visibility.
 
 ```cpp
 #include <autoconf.h>
@@ -109,14 +105,9 @@ To update KCM to the newest version, update the scripts in the project's root di
 
 This option is used generall when using the [get_kcm](https://github.com/wissem01chiha/kcm/blob/master/cmake/get_kcm.cmake) fecth script, used to downlaod the kcm tools from miantsrem repostory similar to [get_cpm](https://github.com/cpm-cmake/CPM.cmake/blob/master/cmake/get_cpm.cmake) for users familiar with [CPM](https://github.com/cpm-cmake/CPM.cmake/tree/master) package manager, used to specify the path where it should downlaod the kcm artifcats this includes the [kconfig.cmake](https://github.com/wissem01chiha/kcm/blob/master/cmake/kconfig.cmake) file and the related python scripts, note that kcm can probably not using them, in case where [kcm_use_local_package](#kcm_use_local_packages) is enabled (default is OFF), howver get_kcm still fetch all required runtime tools
 
-### KCM_SOURCE_CACHE
-
-The local directory used to cache downloaded KCM files.
-
 ### BUILD_CONFIG
 
-This is an optional cmake  varible specified into the command line to tell cmake to use a spefic confoguration by name not the 
-default value in Kconfig script, if not prsent, note that if this varible is specified you need to have a dedecited $`{BUIDL_CONFIG}_defconfig` file storing the overiiting varibale values indie the [KCM_BUILD_CONFIG_DIRECTORY](#kcm_build_config_directory) directory .
+This is an optional cmake  varible specified into the command line to tell cmake to use a spefic confoguration by name not the default value in Kconfig script, if not prsent, note that if this varible is specified you need to have a dedecited $`{BUIDL_CONFIG}_defconfig` file storing the overiiting varibale values indie the [kcm_build_config_directory](#kcm_build_config_directory) directory .
 
 ### KCM_KCONFIG_ROOT
 
@@ -124,7 +115,8 @@ Path to the top-level Kconfig file that Kconfiglib starts parsing. By default, k
 
 ### KCM_USE_LOCAL_PACKAGES
 
-Set `KCM_USE_LOCAL_PACKAGES` to `ON` before including the kconfig CMake module to use locally installed Python packages instead of the packages vendored with kcm, in general 
+Set `KCM_USE_LOCAL_PACKAGES` to `ON` before including the kconfig CMake module to use locally installed Python packages instead of the packages vendored with kcm, in general this option is used for developpment only or when testing aginst multiple version of kconfiglib or python runtimes, in real case project we recommend to keep this as the default
+value specified `OFF`
 
 ### PYTHON3_EXECUTABLE
 
@@ -151,8 +143,7 @@ Specifies the output path for the generated `autoconf.h` file. By default, kcm g
 
 Sets the random seed used by the `randconfig` target.
 
-Internal variable used to seed the random number generator in randconfig, see
-[generate-a-random-configuration](#generate-a-random-configuration) for more informations
+Internal variable used to seed the random number generator in randconfig, see [generate-a-random-configuration](#generate-a-random-configuration) for more informations
 
 ## License
  
