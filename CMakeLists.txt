@@ -15,7 +15,6 @@ project(
 list(APPEND CMAKE_MODULE_PATH ${PROJECT_SOURCE_DIR}/cmake)
 
 set(KCM_KCONFIG_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/test/Kconfig")
-set(BUILD_CONFIG "test")
 
 include(kconfig)
 include(CTest)
