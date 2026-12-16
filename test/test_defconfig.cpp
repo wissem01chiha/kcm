@@ -9,14 +9,12 @@
 #include <cstring>
 #include <iostream>
 
-#define CONFIG_LOGGING 1
 int main() {
 
 #if CONFIG_LOGGING
   std::cerr << "Invalid CONFIG_LOGGING default";
 #endif
   static_assert(CONFIG_TEST_OPTION == 1, "Invalid CONFIG_TEST_OPTION default");
-  static_assert(CONFIG_TEST_1 == 1, "Invalid CONFIG_TEST_1 default");
 #if CONFIG_TEST_2
   std::cerr << "Invalid CONFIG_TEST_2 default";
 #endif

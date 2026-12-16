@@ -12,6 +12,7 @@ env:
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         compiler: [ { cpp: g++, c: gcc}, { cpp: clang++, c: clang } ]
         builder: [ { generator: '' }, { generator: '-G Ninja' } ]
