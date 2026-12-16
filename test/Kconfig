@@ -12,11 +12,13 @@ config TEST_OPTION
 
 config TEST_1
     bool "Test1 Option"
+    default y
     help
         Test1 option description
 
 config TEST_2
     bool "Test2 Option"
+    default y
     help
         Test2 option description
 

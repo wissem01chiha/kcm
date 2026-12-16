@@ -14,7 +14,10 @@ jobs:
     strategy:
       matrix:
         compiler: [ { cpp: g++, c: gcc}, { cpp: clang++, c: clang } ]
-        builder: [ { generator: '' }, { generator: '-GNinja' } ]
+        builder: [ { generator: '' }, { generator: '-G Ninja' } ]
+        config:
+          - { name: defconfig, option: "-DBUILD_CONFIG=test" }
+          - { name: default, option: "" }
 
     runs-on: ubuntu-latest
 
@@ -28,7 +31,7 @@ jobs:
           submodules: recursive
 
       - name: Install Ninja
-        if: matrix.builder.generator == '-GNinja'
+        if: matrix.builder.generator == '-G Ninja'
         run: |
           sudo apt-get update -y
           sudo apt-get install ninja-build
@@ -39,7 +42,7 @@ jobs:
         env:
           CC: ${{ matrix.compiler.c }}
           CXX: ${{ matrix.compiler.cpp }}
-        run: cmake -B build -DBUILD_CONFIG=test ${{ matrix.builder.generator }}
+        run: cmake -B build ${{ matrix.config.option }} ${{ matrix.builder.generator }}
 
       - name: Build
         working-directory: ${{github.workspace}}

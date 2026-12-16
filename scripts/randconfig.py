@@ -86,7 +86,7 @@ def main():
             choice.set_value("n")
 
     kconf.write_config(config_out)
-    print(f"Configuration saved to '{config_out}'")
+    print(f"-- Configuration saved to '{config_out}'")
 
 if __name__ == "__main__":
     main()

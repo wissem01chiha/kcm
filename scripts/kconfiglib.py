@@ -1440,7 +1440,7 @@ class Kconfig(object):
                                  "include/generated/autoconf.h")
 
         if self._write_if_changed(filename, self._autoconf_contents(header)):
-            return "Kconfig header saved to '{}'".format(filename)
+            return "-- Kconfig header saved to '{}'".format(filename)
         return "-- No change to Kconfig header in '{}'".format(filename)
 
     def _autoconf_contents(self, header):
@@ -1564,7 +1564,7 @@ class Kconfig(object):
         with self._open(filename, "w") as f:
             f.write(contents)
 
-        return "Configuration saved to '{}'".format(filename)
+        return "-- Configuration saved to '{}'".format(filename)
 
     def _config_contents(self, header):
         # write_config() helper. Returns the contents to write as a string,

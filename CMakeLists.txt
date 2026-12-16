@@ -12,25 +12,20 @@ project(
   LANGUAGES C CXX
 )
 
-set(PROJECT_ROOT ${CMAKE_SOURCE_DIR})
-list(APPEND CMAKE_MODULE_PATH ${PROJECT_ROOT}/cmake)
+list(APPEND CMAKE_MODULE_PATH ${PROJECT_SOURCE_DIR}/cmake)
 
-# set(BUILD_CONFIG "test")
 set(KCM_KCONFIG_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/test/Kconfig")
+set(BUILD_CONFIG "test")
 
 include(kconfig)
 include(CTest)
 
-if(CONFIG_TEST_OPTION)
-  message("Config test_option enabled")
-endif()
-
-if(CONFIG_TEST_1)
-  add_executable(test1 test/test1.cpp)
-  add_test(NAME test1 COMMAND test1)
-endif()
-
-if(CONFIG_TEST_2)
-  add_executable(test2 test/test2.cpp)
-  add_test(NAME test2 COMMAND test2)
+if(BUILD_TESTING)
+  if(NOT DEFINED BUILD_CONFIG OR "${BUILD_CONFIG}" STREQUAL "")
+    add_executable(test_default test/test_default.cpp)
+    add_test(NAME test_default COMMAND test_default)
+  else()
+    add_executable(test_defconfig test/test_defconfig.cpp)
+    add_test(NAME test_defconfig COMMAND test_defconfig)
+  endif()
 endif()
