@@ -116,7 +116,7 @@ The local directory used to cache downloaded KCM files.
 ### BUILD_CONFIG
 
 This is an optional cmake  varible specified into the command line to tell cmake to use a spefic confoguration by name not the 
-default value in Kconfig script, if not prsent, note that if this varible is specified you need to have a dedecited $`{BUIDL_CONFIG}_defconfig` file storing the overiiting varibale values indie the [KCM_BUILD_CONFIG_DIRECTORY ](#kcm_build_config_directory) directory .
+default value in Kconfig script, if not prsent, note that if this varible is specified you need to have a dedecited $`{BUIDL_CONFIG}_defconfig` file storing the overiiting varibale values indie the [KCM_BUILD_CONFIG_DIRECTORY](#kcm_build_config_directory) directory .
 
 ### KCM_KCONFIG_ROOT
 

@@ -63,7 +63,7 @@ set_ifndef(KCM_AUTOCONF_H ${PROJECT_BINARY_DIR}/kconfig/include/generated/autoco
 # KCM_USE_LOCAL_PACKAGES
 #
 # Use locally installed Python packages instead of the packages vendored with kcm.
-set_ifndef(KCM_USE_LOCAL_PACKAGES ON)
+set_ifndef(KCM_USE_LOCAL_PACKAGES OFF)
 
 # PYTHON_MINIMUM_REQUIRED
 #
